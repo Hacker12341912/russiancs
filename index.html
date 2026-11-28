@@ -1,3 +1,7 @@
+<!-- Ultimate Game Stash file -->
+<!-- For the regularly updating doc go to https://docs.google.com/document/d/1_FmH3BlSBQI7FGgAQL59-ZPe8eCxs35wel6JUyVaG8Q/ -->
+
+<?xml version="1.0" encoding="UTF-8" ?>
 <Module>
 <ModulePrefs title="Google.com" />
 <Content type="html"><![CDATA[
@@ -32,7 +36,8 @@ html, body {
 <div id="unity-container" class="unity-desktop">
 <canvas id="unity-canvas" tabindex="-1"></canvas>
 </div>
-<div id="loading-cover" style="display:none">
+
+<div id="loading-cover" style="display:none;">
 <div id="unity-loading-bar">
 <div id="unity-logo">
 <img src="https://cdn.jsdelivr.net/gh/sel-lers/x@main/logo.png"/>
@@ -43,10 +48,12 @@ html, body {
 <div class="spinner"></div>
 </div>
 </div>
+
 <script>
 const hideFullScreenButton = "";
 const buildUrl = "https://cdn.jsdelivr.net/gh/sel-lers/x@main/Build";
 const loaderUrl = buildUrl + "/Web GL.loader.js";
+
 const config = {
     dataUrl: buildUrl + "/Web GL.data.unityweb",
     frameworkUrl: buildUrl + "/Web GL.framework.js.unityweb",
@@ -72,7 +79,9 @@ const canFullscreen = (function () {
         "mozCancelFullScreen",
         "msExitFullscreen"
     ]) {
-        if (key in document) return true;
+        if (key in document) {
+            return true;
+        }
     }
     return false;
 }());
@@ -92,8 +101,13 @@ function FocusGame() {
     canvas.focus();
 }
 
-window.addEventListener("pointerdown", () => FocusGame());
-window.addEventListener("touchstart", () => FocusGame());
+window.addEventListener("pointerdown", () => {
+    FocusGame();
+});
+
+window.addEventListener("touchstart", () => {
+    FocusGame();
+});
 
 let StartUnityInstance;
 let myGameInstance;
@@ -114,7 +128,8 @@ let environmentData = {
     reviewCanShow: false,
     platform: navigator.platform,
     browser: (function () {
-        const userAgent = navigator.userAgent;
+        let userAgent = navigator.userAgent;
+
         if (userAgent.includes("YaBrowser")) return "Yandex";
         if (userAgent.includes("OPR") || userAgent.includes("Opera")) return "Opera";
         if (userAgent.includes("Firefox")) return "Firefox";
@@ -122,6 +137,7 @@ let environmentData = {
         if (userAgent.includes("Edge")) return "Edge";
         if (userAgent.includes("Chrome")) return "Chrome";
         if (userAgent.includes("Safari")) return "Safari";
+
         return "Other";
     })()
 };
@@ -200,6 +216,7 @@ function ConsumePurchases() {
 try {
     const script = document.createElement("script");
     script.src = loaderUrl;
+
     script.onload = () => {
         StartUnityInstance = function () {
             createUnityInstance(canvas, config, (progress) => {
@@ -213,8 +230,10 @@ try {
                 console.error("Unity yükleme hatası:", message);
             });
         };
+
         StartUnityInstance();
     };
+
     document.body.appendChild(script);
 } catch (error) {
     console.error("Başlatma sırasında hata:", error);
@@ -224,6 +243,7 @@ function InitGame() {
     try {
         console.log("Init Game Success");
         initGame = true;
+
         if (nowFullAdOpen === true && myGameInstance != null) {
             myGameInstance.SendMessage("YandexGame", "OpenFullAd");
         }
@@ -237,6 +257,7 @@ window.addEventListener("unhandledrejection", function (event) {
     event.preventDefault();
 });
 </script>
+//---AST
 </body>
 </html>
 ]]></Content>
